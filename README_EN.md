@@ -6,11 +6,11 @@ A portable document editing and review skill for AI agents. It preserves meaning
 
 ## Usage
 
-Download `document-master-0.9.0.zip` from GitHub Releases and import it into a compatible host, or place its `document-master/` folder in the host's skill directory and reload. Start at [SKILL.md](document-master/SKILL.md).
+Download `document-master-0.9.1.zip` from GitHub Releases and import it into a compatible host, or place its `document-master/` folder in the host's skill directory and reload. Start at [SKILL.md](document-master/SKILL.md).
 
 Example: “Review this proposal with Document Master. Preserve its meaning and provide the revised draft, key changes and items requiring verification.”
 
-AgentBuddy version: `skills:skills.byted.org/default/public/document-master:0.9.0`.
+AgentBuddy version: `skills:skills.byted.org/default/public/document-master:0.9.1`.
 
 ## Scope and limitations
 
@@ -29,3 +29,5 @@ No open-source license has been selected. Public visibility does not grant addit
 Version 0.9.0 favors useful comparison tables, diagrams for relationships and branches, inline emphasis, and callouts. A synthetic native-document example was visually inspected on desktop; mobile and other hosts remain unverified.
 
 Version 0.9.0 adds first-draft checks for spacing, native tables and numbering, semantic colors, and post-edit layout preservation. Tool skills retain responsibility for valid operations and permissions. See the changelog for validation scope.
+
+Version 0.9.1 covers requirement-driven design reviews and preserves document-specific formatting across edits and handoffs.

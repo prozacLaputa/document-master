@@ -2,7 +2,7 @@
 name: document-master
 description: 整理、撰写和审校用户指定的文档，按用途与读者检查结构、语义、术语和事实疑点，保留原意并减少 AI 套话；也可从授权参考文档提炼适用写法。适用于文档大师、审稿、修订、文档整理和范例学习任务。
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # 文档大师
@@ -13,9 +13,12 @@ metadata:
 
 先判断用户要的是：仅诊断、轻量修订、结构重写、新稿、参考文档学习，或归档整理。意图明确就执行，不机械询问。用途或关键表述的歧义会影响实质修改时，先问最少的必要问题；等待时可处理不依赖答案的部分。
 
+连续修订同一份稿时，把用户已明确的格式作为这份稿的持续约定。每一轮先从当前要求、该稿的已确认约定和最新成稿恢复样式，再改内容。新增块也按原约定排。按[多轮格式保留](references/delivery-rules.md#多轮格式保留)做写前、写后比对；“再补一句”“更新数据”等内容请求不重置格式。
+
 一次普通审校：
 1. 读取 [编辑规范](references/editorial-rules.md)、[基础排版](references/layout-basics.md) 和 [已确认偏好](references/preferences.md)，确定材料、用途、读者及授权范围。基础排版适用于所有文体，不因题材与参考文档不同而跳过；短任务只应用相关检查。
 2. 按任务选择 [文档类型](references/document-types.md) 中相关部分。已有结构合理就保留，不强制套章节。
+   写技术方案时直接读[技术方案评审写法](references/technical-solution.md)。给定产品需求、面向研发评审的新稿默认使用其中的成稿结构与局部变更样例。选型和可行性分析按评审问题组织；局部更新先按[局部回填](references/delivery-rules.md#局部回填已评审稿)读取现稿样式与引用。
    涉及架构图时读 [架构图验收](references/architecture-diagrams.md)；涉及持续更新、筛选或计算的表格时读 [维护型表格](references/maintained-tables.md)，普通润色不加载这些专项。
    季度规划另读 [季度规划规范](references/quarterly-planning.md)，让工作方向承接回顾、判断和目标。
    知识讲解或技术分享另读 [知识讲解规范](references/knowledge-explanation.md)，不要套用方案评审结构。

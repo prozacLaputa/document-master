@@ -6,11 +6,11 @@
 
 ## 使用
 
-下载 GitHub Release 中的 `document-master-0.9.0.zip`，导入支持 Skill ZIP 的环境，或把包内 `document-master/` 放入宿主的 Skill 目录并重新加载。源码入口是 [SKILL.md](document-master/SKILL.md)。
+下载 GitHub Release 中的 `document-master-0.9.1.zip`，导入支持 Skill ZIP 的环境，或把包内 `document-master/` 放入宿主的 Skill 目录并重新加载。源码入口是 [SKILL.md](document-master/SKILL.md)。
 
 示例请求：“用文档大师润色这份方案，保留原意，交修订稿、关键改动和待核实项。”
 
-AgentBuddy 对应版本：`skills:skills.byted.org/default/public/document-master:0.9.0`。
+AgentBuddy 对应版本：`skills:skills.byted.org/default/public/document-master:0.9.1`。
 
 ## 能力与边界
 
@@ -27,3 +27,5 @@ AgentBuddy 对应版本：`skills:skills.byted.org/default/public/document-maste
 尚未指定开源许可证；公开可见不等于授予额外许可。
 
 0.9.0 将换行、原生表格与自动编号、语义配色纳入首稿验收；明确工具 Skill 协同分工，并加强图文与局部修改后复验。详见版本记录。
+
+0.9.1 加强需求驱动的技术方案评审稿，支持同稿多轮修订和跨会话恢复已确认格式。
