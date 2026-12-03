@@ -12,7 +12,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from check_heading_spacing import load_blocks
+from check_heading_spacing import blank, level, load_blocks
 
 
 PROCESS_NOTE = re.compile(r'尚未取得.{0,12}截图|暂未取得.{0,12}截图|待补回放截图|已检查全部章节|本轮(?:修改|审校)|按.{0,16}规范改写')
@@ -33,6 +33,17 @@ def audit(blocks):
     if root.find('.//excerpt') is not None:
         raise ValueError('Use a complete document or section, not table excerpts')
     findings = []
+    # Only non-empty siblings in the document flow determine section boundaries.
+    next_depth = 0
+    for block in reversed(blocks):
+        if blank(block) or block.tag == 'hr':
+            continue
+        depth = level(block)
+        if depth is not None and next_depth is not None and next_depth <= depth:
+            findings.append(dict(code='section_without_body', block_id=block.get('id'),
+                                 heading=''.join(block.itertext()).strip()))
+        next_depth = depth
+    findings.reverse()
     headers = []
     for number, table in enumerate(root.iter('table'), 1):
         cells = table.findall('./thead/tr/th')

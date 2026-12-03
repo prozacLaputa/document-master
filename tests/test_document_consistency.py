@@ -52,6 +52,20 @@ class DocumentConsistency(unittest.TestCase):
         self.assertFalse(result['semantic_verified'])
         self.assertFalse(result['visual_verified'])
 
+    def test_empty_section_before_peer(self):
+        report = self.audit('<h2 id="review">待决事项</h2><p><br/></p><h2>验收</h2><p>通过</p>')
+        self.assertEqual([f['block_id'] for f in report['findings']], ['review'])
+
+    def test_empty_final_section(self):
+        report = self.audit('<h2>接口</h2><p>条件</p><h2>附录</h2><hr/>')
+        self.assertEqual(report['findings'][0]['heading'], '附录')
+
+    def test_parent_with_child_and_board_is_valid(self):
+        self.assertFalse(self.audit('<h1>设计</h1><h2>流程</h2><whiteboard/>')['findings'])
+
+    def test_section_with_list_is_valid(self):
+        self.assertFalse(self.audit('<h2>待决事项</h2><ol><li>确认容量</li></ol>')['findings'])
+
     def test_excerpt_is_not_full_document_acceptance(self):
         with self.assertRaises(ValueError):
             self.audit('<fragment><excerpt><table/></excerpt></fragment>')

@@ -5,16 +5,16 @@
 <p>参加者目前只能查看已预约的时间。本次允许改到同一活动的其他开放时段。目标时段满额时，原预约继续有效。</p>
 <p/>
 <h1>二、产品改动点</h1>
-<table><colgroup><col width="160"/><col width="500"/></colgroup><thead><tr><th background-color="light-gray" vertical-align="top"><p><b>模块</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>参加者看到的变化</b></p></th></tr></thead><tbody><tr><td vertical-align="top"><p>时段选择</p></td><td vertical-align="top"><p>从预约详情选择新时段，确认后提交。</p></td></tr><tr><td vertical-align="top"><p>改期结果</p></td><td vertical-align="top"><p>有名额时显示新时段；满额时提示重新选择。</p></td></tr></tbody></table>
+<table><colgroup><col width="160"/><col width="500"/></colgroup><thead><tr><th background-color="light-gray" vertical-align="top"><p><b>模块</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>参加者看到的变化</b></p></th></tr></thead><tbody><tr><td vertical-align="top"><p><a href="#time-selection">时段选择</a></p></td><td vertical-align="top"><p>从预约详情选择新时段，确认后提交。</p></td></tr><tr><td vertical-align="top"><p><a href="#reschedule-result">改期结果</a></p></td><td vertical-align="top"><p>有名额时显示新时段；满额时提示重新选择。</p></td></tr></tbody></table>
 <p/>
 <h1>三、技术改动点</h1>
-<h2>时段选择</h2>
+<h2 id="time-selection">时段选择</h2>
 <callout background-color="light-blue" border-color="blue"><p><b>产品要求</b></p><p>参加者可以返回详情放弃选择，确认后才提交新时段。</p></callout>
 <p><b>前端怎么改</b></p>
 <p>选择只更新页面草稿，点击确认后才提交目标时段。</p>
 <table><colgroup><col width="145"/><col width="210"/><col width="340"/></colgroup><thead><tr><th background-color="light-gray" vertical-align="top"><p><b>改动位置</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>现有设计</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>本期怎么改</b></p></th></tr></thead><tbody><tr><td vertical-align="top"><p>时段选择器</p></td><td vertical-align="top"><p>详情页只展示当前时段。</p></td><td vertical-align="top"><p><span background-color="yellow"><b>新增</b></span>　选择后暂存 <span background-color="light-purple"><b>目标时段</b></span>，返回时丢弃草稿。</p></td></tr><tr><td vertical-align="top"><p>详情页</p></td><td vertical-align="top"><p>从服务端读取当前预约。</p></td><td vertical-align="top"><p><span background-color="light-gray"><b>沿用</b></span>　继续展示当前预约，保存成功后刷新。</p></td></tr></tbody></table>
 <p/>
-<h2>改期结果</h2>
+<h2 id="reschedule-result">改期结果</h2>
 <p><b>后端怎么改</b></p>
 <p>改期接口先核对预约归属，再由预约服务判断目标时段能否接收。成功才替换原时段。</p>
 <table><colgroup><col width="145"/><col width="210"/><col width="340"/></colgroup><thead><tr><th background-color="light-gray" vertical-align="top"><p><b>改动位置</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>现有设计</b></p></th><th background-color="light-gray" vertical-align="top"><p><b>本期怎么改</b></p></th></tr></thead><tbody><tr><td vertical-align="top"><p>改期接口</p></td><td vertical-align="top"><p>已有本人预约归属校验。</p></td><td vertical-align="top"><p><span background-color="light-gray"><b>复用</b></span>　校验通过后向预约服务传入预约编号和目标时段。</p></td></tr><tr><td vertical-align="top"><p>预约服务</p></td><td vertical-align="top"><p>只支持创建预约。</p></td><td vertical-align="top"><p><span background-color="yellow"><b>新增</b></span>　在一次事务内处理名额与时段变更；<span background-color="light-purple"><b>目标时段满额</b></span>时返回原预约。</p></td></tr></tbody></table>
